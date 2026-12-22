@@ -1,0 +1,18 @@
+version: 2
+
+sources:
+  - name: pinski_raw
+    database: PinskiDatabase
+    schema: dbo
+    tables:
+      - name: CategoriaProduto
+      - name: Cliente
+      - name: ClientesVendedores
+      - name: dCalendario
+      - name: Geografia
+      - name: ItensVendas
+      - name: Produto
+      - name: RegioesBrasil
+      - name: Supervisor
+      - name: Vendas
+      - name: Vendedor
