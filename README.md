@@ -51,6 +51,19 @@ analytics_dw/
 
 ---
 
+## Análises de Negócio (`analyses/` e `notebooks/`)
+
+Além das camadas de modelagem, o projeto conta com consultas analíticas em `analyses/` (que não são materializadas no SQL Server) e um notebook executivo em `notebooks/analises_negocio.ipynb` para visualização em Python:
+
+- **Cohort (`analise_cohort_retencao.sql`)**: mede a retenção mensal dos clientes a partir do mês da primeira compra.  
+  *Solução de negócio:* identificar em qual mês ocorre a maior queda de recompra para atuar com campanhas de retenção antes da perda do cliente.
+- **RFV (`analise_rfv.sql`)**: segmenta a base por Recência, Frequência e Valor (`Campeões`, `Clientes Leais`, `Novos / Promissores`, `Em Risco`, `Hibernando / Perdidos`).  
+  *Solução de negócio:* direcionar ações comerciais distintas — fidelizar *Campeões*, reativar clientes *Em Risco* e evitar gasto excessivo em *Hibernando*.
+- **LTV (`analise_ltv.sql`)**: calcula receita bruta acumulada, margem bruta, ticket médio e tempo de relacionamento por cliente.  
+  *Solução de negócio:* priorizar atendimento e condições comerciais para os clientes de maior margem acumulada e potencial de longo prazo.
+
+---
+
 ## Próximos Passos
 
 - [x] Criar a camada **Bronze (`models/staging/`)** com as 11 views limpas.
