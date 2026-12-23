@@ -23,9 +23,9 @@ flowchart LR
 analytics_dw/
 ├── dbt_project.yml          # Configuração das camadas (staging=view, marts=table)
 ├── models/
-│   ├── staging/             # Bronze: 1 view por tabela bruta + sources.yml
-│   ├── intermediate/        # Silver: cruzamentos intermediários (próxima etapa)
-│   └── marts/               # Gold: dimensões e fato (próxima etapa)
+│   ├── staging/             # Bronze: 11 views limpas + sources.yml
+│   ├── intermediate/        # Silver: 4 views com cruzamentos e regras
+│   └── marts/               # Gold: 4 dimensões + 1 fato + schema.yml
 ├── tests/                   # Testes customizados de qualidade
 ├── macros/                  # Funções SQL reutilizáveis
 └── seeds/                   # Tabelas auxiliares estáticas
@@ -33,15 +33,13 @@ analytics_dw/
 
 ---
 
-## O que foi construído até aqui (Fase 1 — Ambiente e Bronze)
+## O que foi construído até aqui (Bronze, Silver e Gold)
 
 1. **Ambiente isolado no WSL2**: Python `3.12` (`.venv`), `dbt-core 1.12.8`, `dbt-sqlserver 1.12.3` e driver `mssql-python`.
 2. **Conexão WSL → SQL Server (Windows)**: habilitação do protocolo **TCP/IP (porta 1433)**, liberação no **Firewall do Windows** e criação do login SQL `dbt_dev` com permissão no `PinskiDatabase`.
-3. **Camada Bronze (`models/staging/`)**: 11 views materializadas no schema `poc_analytics`:
-   - `stg_clientes_vendedores`: conversão de `cliente_id` e `vendedor_id` de `varchar` para `int` com `TRY_CAST` e filtro de nulos.
-   - `stg_produto`, `stg_vendas`, `stg_itens_vendas`: conversão de colunas `money` para `decimal(18, 2)` e padronização para `snake_case`.
-   - `stg_d_calendario`: criação de `mes_abreviado` (`jan`, `fev`, etc.), `is_passado` (`bit`) e `is_feriado` (feriados nacionais fixos), poupando colunas calculadas em DAX no Power BI.
-   - `stg_cliente`, `stg_categoria_produto`, `stg_geografia`, `stg_regioes_brasil`, `stg_supervisor`, `stg_vendedor`: limpeza com `TRIM()`, `UPPER()` em `uf` e renomeação de colunas genéricas (`descricao`).
+3. **Camada Bronze (`models/staging/`)**: 11 views materializadas no schema `poc_analytics` (`TRY_CAST`, `DECIMAL(18,2)`, `TRIM()`, `snake_case` e `stg_d_calendario` com `mes_abreviado`, `is_passado` e `is_feriado`).
+4. **Camada Silver (`models/intermediate/`)**: 4 views de enriquecimento e regras de negócio (`int_clientes_enriquecidos`, `int_produtos_enriquecidos`, `int_vendedores_enriquecidos` e `int_vendas_itens` com cálculo de `valor_total_item`, `custo_total_item` e `margem_bruta_item`).
+5. **Camada Gold (`models/marts/`)**: modelo dimensional Star Schema (`dim_cliente`, `dim_produto`, `dim_vendedor`, `dim_calendario` e `fct_vendas`) com testes de qualidade (`unique`, `not_null`, `relationships`) em `schema.yml`.
 
 ---
 
@@ -55,6 +53,7 @@ analytics_dw/
 
 ## Próximos Passos
 
-- [ ] Criar a camada **Silver (`models/intermediate/`)** com os cruzamentos de vendas, itens, clientes e geografia.
-- [ ] Criar a camada **Gold (`models/marts/`)** com `dim_cliente`, `dim_produto`, `dim_vendedor`, `dim_calendario` e `fct_vendas`.
-- [ ] Adicionar testes de qualidade (`unique`, `not_null`, `relationships`) nos arquivos `schema.yml`.
+- [x] Criar a camada **Bronze (`models/staging/`)** com as 11 views limpas.
+- [x] Criar a camada **Silver (`models/intermediate/`)** com os cruzamentos de vendas, itens, clientes, produtos e vendedores.
+- [x] Criar a camada **Gold (`models/marts/`)** com `dim_cliente`, `dim_produto`, `dim_vendedor`, `dim_calendario`, `fct_vendas` e testes no `schema.yml`.
+- [ ] Conectar o Power BI nas tabelas da camada Gold (`poc_analytics`).
