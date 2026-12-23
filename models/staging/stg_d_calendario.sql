@@ -29,7 +29,7 @@ renamed as (
             else cast(0 as bit)
         end as is_passado,
         case
-            when format(data, 'MM-dd') in (
+            when right('0' + cast(month(data) as varchar(2)), 2) + '-' + right('0' + cast(day(data) as varchar(2)), 2) in (
                 '01-01', -- Confraternização Universal
                 '04-21', -- Tiradentes
                 '05-01', -- Dia do Trabalho
