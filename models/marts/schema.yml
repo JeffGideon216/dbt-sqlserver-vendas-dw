@@ -1,0 +1,51 @@
+version: 2
+
+models:
+  - name: dim_cliente
+    columns:
+      - name: cliente_id
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_produto
+    columns:
+      - name: produto_id
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_vendedor
+    columns:
+      - name: vendedor_id
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_calendario
+    columns:
+      - name: data_calendario
+        tests:
+          - unique
+          - not_null
+
+  - name: fct_vendas
+    columns:
+      - name: item_venda_id
+        tests:
+          - unique
+          - not_null
+      - name: cliente_id
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_cliente')
+                field: cliente_id
+      - name: produto_id
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_produto')
+                field: produto_id

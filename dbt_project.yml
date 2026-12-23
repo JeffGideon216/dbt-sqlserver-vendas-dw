@@ -33,5 +33,7 @@ models:
   analytics_dw:
     staging:
       +materialized: view
+    intermediate:
+      +materialized: view
     marts:
       +materialized: table
